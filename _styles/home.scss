@@ -105,6 +105,17 @@ header.home-header.scrolled { border-bottom-color:var(--line); box-shadow:0 8px 
 .home-page .feature h2 { font-family:"Manrope",sans-serif; font-weight:800; font-size:32px; letter-spacing:-.02em; margin:0 0 16px; line-height:1.12; border:none; padding:0; text-align:left; }
 .home-page .feature p { color:var(--btext); font-size:16.5px; margin:0 0 18px; line-height:1.6; }
 
+/* ---------- news (homepage band fed by news/index.md) ---------- */
+.news-band { background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.news-list { list-style:none; margin:0; padding:0; }
+.news-list li { display:grid; grid-template-columns:96px 1fr; gap:22px; align-items:baseline; padding:16px 0; border-top:1px solid var(--line); }
+.news-list li:first-child { border-top:none; padding-top:0; }
+.news-date { font-family:"Jost",sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:12px; color:var(--sage); white-space:nowrap; }
+.news-text { font-size:16px; line-height:1.6; color:var(--btext); }
+.news-text a { color:var(--storm); text-decoration:none; border-bottom:1px solid transparent; transition:.15s ease; }
+.news-text a:hover { border-bottom-color:var(--storm); }
+.news-text strong { color:var(--ink); }
+
 /* ---------- team ---------- */
 .team-band { background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
 .team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
@@ -204,6 +215,7 @@ footer.home-footer { display:block; background:#1F2430; color:#c9c9c4; padding:5
   .areas { grid-template-columns:1fr 1fr; }
   .home-page .feature { grid-template-columns:1fr; gap:30px; }
   .home-page .feature .media img { height:300px; }
+  .news-list li { grid-template-columns:1fr; gap:4px; }
   .team-grid { grid-template-columns:1fr 1fr; }
   .join { grid-template-columns:1fr; }
   .join .actions { justify-content:flex-start; }

@@ -59,6 +59,7 @@ Custom Liquid filters live in **`_plugins/*.rb`** (`data_filter`, `regex_*`, `ar
 
 - To add a publication: add an entry to `_data/sources.yaml` (minimally `- id: doi:...`); citation details are fetched automatically. README has the full field reference.
 - To add a team member: create `_members/firstname-lastname.md` with frontmatter (`name`, `image`, `role`, `links`); see `_members/` for examples.
+- News lives in `news/index.md` as `- **MM/YYYY** — text` bullets, newest first. `_layouts/home.html` reads that file (via the `file_read` filter) and shows the five newest bullets in a "Latest from the lab" band, so keep the one-line format.
 - To add an award or grant: append an entry to `_data/awards.yaml` (see README "Adding Awards"); reuse an existing logo in `images/awards/` or add a horizontal one. Usually also add a News line in `news/index.md`.
 - When tagging publications, reuse the slugs in `_data/themes.yaml` so they become filterable theme chips.
 - This is a fork of an upstream template — when editing shared template files, keep changes surgical and watch for the `greenelab/lab-website-template` repository guards that mark template-only behavior.

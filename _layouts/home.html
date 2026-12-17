@@ -66,6 +66,38 @@
       </div>
     </section>
 
+    <!-- NEWS: the five most recent bullets from news/index.md ("- **MM/YYYY** — text" lines) -->
+    {% capture newline %}
+{% endcapture %}
+    {% assign news_lines = "news/index.md" | file_read | split: newline %}
+    {% assign month_names = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," %}
+    {% assign shown = 0 %}
+    <section id="news" class="hp-sec news-band">
+      <div class="hp-wrap">
+        <div class="sec-head">
+          <div>
+            <div class="label">News</div>
+            <h2>Latest from the lab</h2>
+          </div>
+          <a class="btn bare" href="{{ "/news" | relative_url }}">All news <i data-lucide="arrow-right"></i></a>
+        </div>
+        <ul class="news-list">
+          {% for line in news_lines %}
+            {% if shown < 5 and line contains "- **" %}
+              {% assign parts = line | remove_first: "- **" | split: "** — " %}
+              {% assign ym = parts[0] | split: "/" %}
+              {% assign mi = ym[0] | plus: 0 | minus: 1 %}
+              <li>
+                <span class="news-date">{{ month_names[mi] }} {{ ym[1] }}</span>
+                <span class="news-text">{{ parts[1] | markdownify | remove: "<p>" | remove: "</p>" }}</span>
+              </li>
+              {% assign shown = shown | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
     <!-- FEATURE -->
     <section id="projects" class="hp-sec" style="padding-top:0;">
       <div class="hp-wrap">

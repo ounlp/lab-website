@@ -96,6 +96,9 @@ Add a line at the top of the current year in `news/index.md`:
 - **MM/YYYY** — Our paper "[Title](https://link)" is accepted to [Venue](https://venue-url)!
 ```
 
+Keep each item on one line in exactly this form: the homepage shows the five newest lines
+automatically.
+
 ### Awards and grants
 
 Add an entry to `_data/awards.yaml` under the matching section:
