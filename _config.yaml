@@ -6,7 +6,7 @@ url: "https://ounlp.org"
 # --- OUNLP brand: title/subtitle render as the logo wordmark + tagline ---
 title: OUNLP
 subtitle: OU Natural Language Processing Lab
-description: Research on dialogue & discourse, structured prediction, large‑language‑model alignment and agentic systems, multimodal interaction, and trustworthy AI for education and healthcare.
+description: "Research on how language models work with people and with the physical world: conversation among people and agents, language models for science and engineering, and how people think with AI."
 header: images/background.jpg
 footer: images/background.jpg
 proofer: false

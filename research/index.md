@@ -10,7 +10,11 @@ archive_before: 2024
 
 # {% include icon.html icon="fa-solid fa-microscope" %}Research
 
-At OUNLP, we explore the frontier of natural language processing and machine learning with the goal of building intelligent, trustworthy, and practical AI systems. Our work spans multi-party, multi-modal dialogue and discourse analysis (in domains like education and mental health), agentic models and domain-specific “world” models for human-AI teaming, efficient structured-prediction and symbolic methods to augment neural networks, and the robust deployment and evaluation of trustworthy AI.
+At OUNLP, we study how language models work with people and with the physical world. Most AI research now builds agents; far less asks what agents do to the people who use them, or whether they hold up in science and engineering. Our lab works on both questions, with the study of conversation as its core method.
+
+- **Conversation among people and agents.** The structure of multi-party interaction: discourse, common ground and coordination between people, between people and agents, and among agents themselves, including coordination nobody intended.
+- **Language models for science and engineering.** Training, aligning and interpreting LLMs and multimodal LLMs against simulators, tools and domain data, in hydrology, materials and energy systems.
+- **How people think with AI.** How reasoning, learning, trust and sense of agency change when people work with agents, in classrooms, counseling and scientific work.
 
 Explore our publications by research theme:
 
