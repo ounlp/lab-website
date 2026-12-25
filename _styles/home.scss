@@ -79,6 +79,9 @@ header.home-header.scrolled { border-bottom-color:var(--line); box-shadow:0 8px 
 .hp-hero h1 { font-family:"Manrope",sans-serif; font-weight:700; font-size:30px; line-height:1.32; letter-spacing:-.015em; max-width:760px; margin:34px auto 0; color:var(--ink); text-align:center; text-wrap:balance; border:none; padding:0; }
 .hp-hero h1 .accent { color:var(--storm); }
 .hp-hero p.lede { max-width:600px; margin:18px auto 0; font-size:17px; color:var(--btext); line-height:1.6; text-align:center; }
+.hp-hero .lede-list { list-style:none; max-width:600px; margin:16px auto 0; padding:0; font-size:16px; color:var(--btext); line-height:1.7; text-align:center; }
+.hp-hero .lede-list li { margin:0; }
+.hp-hero .lede-list b { color:var(--ink); font-weight:700; }
 .hp-hero .actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:34px; }
 
 /* ---------- sections ---------- */
@@ -96,7 +99,7 @@ header.home-header.scrolled { border-bottom-color:var(--line); box-shadow:0 8px 
 .area .ic i, .area .ic svg { width:23px; height:23px; }
 .area h3 { font-family:"Manrope",sans-serif; font-weight:700; font-size:18px; margin:0 0 8px; letter-spacing:-.01em; }
 .area p { margin:0; font-size:14.5px; color:var(--btext); line-height:1.55; }
-.area p.sub { margin-top:12px; font-family:"Jost",sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:11px; color:var(--sage); }
+.area p.sub { margin:0 0 6px; font-family:"Jost",sans-serif; text-transform:uppercase; letter-spacing:.14em; font-size:11px; color:var(--sage); }
 
 /* ---------- feature (scoped to home so it doesn't leak onto inner pages) ---------- */
 .home-page .feature { display:grid; grid-template-columns:1.05fr .95fr; gap:54px; align-items:center; }
