@@ -79,10 +79,12 @@ header.home-header.scrolled { border-bottom-color:var(--line); box-shadow:0 8px 
 .hp-hero h1 { font-family:"Manrope",sans-serif; font-weight:700; font-size:30px; line-height:1.32; letter-spacing:-.015em; max-width:760px; margin:34px auto 0; color:var(--ink); text-align:center; text-wrap:balance; border:none; padding:0; }
 .hp-hero h1 .accent { color:var(--storm); }
 .hp-hero p.lede { max-width:600px; margin:18px auto 0; font-size:17px; color:var(--btext); line-height:1.6; text-align:center; text-wrap:balance; }
-/* three directions as a compact row under the lede; balanced wrapping avoids a lone last word */
-.hp-hero .lede-list { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:18px 28px; max-width:920px; margin:30px auto 0; padding:0; text-align:center; }
-.hp-hero .lede-list li { margin:0; font-size:15px; color:var(--btext); line-height:1.55; text-wrap:balance; }
-.hp-hero .lede-list b { display:block; margin-bottom:4px; font-family:"Jost",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.18em; font-size:12px; color:var(--storm); }
+/* three directions: a quiet key-points strip with thin dividers, no boxes */
+.hp-hero .lede-list { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); max-width:960px; margin:40px auto 0; padding:0; text-align:left; }
+.hp-hero .lede-list li { margin:0; padding:2px 28px; border-left:1px solid var(--line); font-size:14.5px; color:var(--btext); line-height:1.55; text-wrap:pretty; }
+.hp-hero .lede-list li:first-child { border-left:none; }
+.hp-hero .lede-list .k { display:flex; align-items:center; gap:9px; margin-bottom:7px; font-family:"Manrope",sans-serif; font-weight:700; font-size:15px; letter-spacing:-.01em; color:var(--ink); }
+.hp-hero .lede-list .k i, .hp-hero .lede-list .k svg { width:18px; height:18px; color:var(--storm); flex-shrink:0; }
 .hp-hero .actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:34px; }
 
 /* ---------- sections ---------- */
@@ -225,5 +227,7 @@ footer.home-footer { display:block; background:#1F2430; color:#c9c9c4; padding:5
   .join { grid-template-columns:1fr; }
   .join .actions { justify-content:flex-start; }
   .hp-hero .word { font-size:48px; }
-  .hp-hero .lede-list { grid-template-columns:1fr; gap:14px; }
+  .hp-hero .lede-list { grid-template-columns:1fr; max-width:420px; }
+  .hp-hero .lede-list li { padding:14px 0; border-left:none; border-top:1px solid var(--line); }
+  .hp-hero .lede-list li:first-child { border-top:none; padding-top:0; }
 }
