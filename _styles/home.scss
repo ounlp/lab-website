@@ -96,6 +96,7 @@ header.home-header.scrolled { border-bottom-color:var(--line); box-shadow:0 8px 
 .area .ic i, .area .ic svg { width:23px; height:23px; }
 .area h3 { font-family:"Manrope",sans-serif; font-weight:700; font-size:18px; margin:0 0 8px; letter-spacing:-.01em; }
 .area p { margin:0; font-size:14.5px; color:var(--btext); line-height:1.55; }
+.area p.sub { margin-top:12px; font-family:"Jost",sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:11px; color:var(--sage); }
 
 /* ---------- feature (scoped to home so it doesn't leak onto inner pages) ---------- */
 .home-page .feature { display:grid; grid-template-columns:1.05fr .95fr; gap:54px; align-items:center; }

@@ -12,9 +12,9 @@ archive_before: 2024
 
 At OUNLP, we study how language models work with people and with the physical world. Most AI research now builds agents; far less asks what agents do to the people who use them, or whether they hold up in science and engineering. Our lab works on both questions, with the study of conversation as its core method.
 
-- **Conversation among people and agents.** The structure of multi-party interaction: discourse, common ground and coordination between people, between people and agents, and among agents themselves, including coordination nobody intended.
-- **Language models for science and engineering.** Training, aligning and interpreting LLMs and multimodal LLMs against simulators, tools and domain data, in hydrology, materials and energy systems.
-- **How people think with AI.** How reasoning, learning, trust and sense of agency change when people work with agents, in classrooms, counseling and scientific work.
+- **Conversation among humans and AI agents.** Understanding the structure of multi-party interaction, including discourse, common ground, and coordination within and across human and artificial agents, with particular attention to emergent and unintended behaviors.
+- **Language models and agents for science and engineering.** Training, aligning, and interpreting language and multimodal models through interaction with simulators, scientific tools, and domain-specific data across healthcare, hydrology, materials science, and energy systems.
+- **Human–AI collective intelligence.** Investigating how humans and AI agents jointly reason, learn, adapt, and create knowledge, and how their interactions give rise to new forms of intelligence in education, counseling, and scientific discovery.
 
 Explore our publications by research theme:
 

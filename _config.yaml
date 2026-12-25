@@ -6,7 +6,7 @@ url: "https://ounlp.org"
 # --- OUNLP brand: title/subtitle render as the logo wordmark + tagline ---
 title: OUNLP
 subtitle: OU Natural Language Processing Lab
-description: "Research on how language models work with people and with the physical world: conversation among people and agents, language models for science and engineering, and how people think with AI."
+description: "Research on how language models work with people and with the physical world: conversation among humans and AI agents, language models and agents for science and engineering, and human–AI collective intelligence."
 header: images/background.jpg
 footer: images/background.jpg
 proofer: false
