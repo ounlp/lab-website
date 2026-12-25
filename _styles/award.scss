@@ -106,24 +106,30 @@
   color: var(--dark-gray);
 }
 
-// aggregated funder tiles (grants and support): logo + count + years + programs
+// aggregated funder tiles (grants and support): a logo wall of compact cards
 .funder-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 12px;
   margin: 12px 0;
 }
 
 .funder {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 14px 18px;
-  text-align: left;
+  gap: 10px;
+  padding: 16px 14px;
+  text-align: center;
   background: var(--background);
   border: solid 1px var(--light-gray);
   border-radius: var(--rounded);
   box-shadow: var(--shadow);
+}
+
+.funder .award-icon {
+  width: 100%;
+  max-width: 180px;
 }
 
 .funder-text {
@@ -140,12 +146,12 @@
 
 .funder-count {
   color: var(--dark-gray);
-  font-size: 0.9em;
+  font-size: 0.85em;
 }
 
 .funder-programs {
   color: var(--gray);
-  font-size: 0.85em;
+  font-size: 0.8em;
 }
 
 @media (max-width: 600px) {
@@ -154,7 +160,7 @@
   }
 
   .funder-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 
   .award-date {
