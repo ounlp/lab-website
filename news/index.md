@@ -17,7 +17,7 @@ Grants, papers, talks, and milestones from the OUNLP Lab.
 - **12/2026** — Our collaborative paper "[BISKY: Dynamic Bipartite Coordination for Open Multi-Agent Energy Systems](https://openreview.net/forum?id=MeptIopX85)" is accepted to [ICLR 2027](https://iclr.cc/Conferences/2027)!
 - **11/2026** — Congratulations to Addison Lin for receiving an Undergraduate Research Opportunities Program (UROP) Fellowship for Spring 2027!
 - **10/2026** — Our paper "[Large Language Models (LLMs) in Mental Health: Scoping Review of Clinical Promise, Human Factors, and Implementation Challenges](https://doi.org/10.2196/101785)" is accepted to [JMIR Mental Health](https://mental.jmir.org/)!
-- **09/2026** — Our project "Input Rewriting for Dialog Act Tagging" was awarded a computing allocation through the [NAIRR Pilot](https://nairrpilot.org/)!
+- **09/2026** — Awarded a computing allocation through the [NAIRR Pilot](https://nairrpilot.org/)!
 - **09/2026** — Congratulations to Yiming on being awarded a STAR-D (Departmental Stimulation & Translation of Academic Research) mini-grant!
 - **08/2026** — New [preprint](https://arxiv.org/abs/2608.18473): "A Locally Deployable Tool-Grounded LLM Multi-agent Framework for Automating Methane Emission Analysis and Reporting".
 - **08/2026** — Our paper "[A Hyperparameter Tuning Strategy for an LSTM Model to Simulate Reservoir Outflows: Large-Scale Evaluation across 441 Dams in the CONUS](https://doi.org/10.1016/j.jhydrol.2026.136204)" is accepted to [Journal of Hydrology](https://www.sciencedirect.com/journal/journal-of-hydrology)!
@@ -31,7 +31,7 @@ Grants, papers, talks, and milestones from the OUNLP Lab.
 - **05/2026** — Congratulations to the Undergraduate Research Opportunities Program (UROP) awardees Brendan Richards, Cuong Huynh, and Santiago Leon!
 - **05/2026** — Congratulations to the Honors Research Apprenticeship Program (HRAP) awardees Nicholas Immenschuh and Addison Lin!
 - **05/2026** — Thanks to [Modal](https://modal.com/) for their kind computing-credits support.
-- **05/2026** — Our proposal was awarded by the Association of Counselor Education and Supervision ([ACES](https://acesonline.net/aces-research-grant-news/)) 2026 Small Grants for studies of AI–client simulations.
+- **05/2026** — Awarded an Association for Counselor Education and Supervision ([ACES](https://acesonline.net/aces-research-grant-news/)) 2026 Small Grant.
 - **04/2026** — Our paper "[LLM-Powered Multi-Agent Attacks on Cooperative Spectrum Sensing](https://mlciv.com/papers/cai2026icccn.pdf)" is accepted to [ICCCN 2026](http://www.icccn.org/index.html).
 - **04/2026** — Our multimodal LLM for materials science, [MatterChat](https://www.nature.com/articles/s42256-026-01214-y), is accepted to [Nature Machine Intelligence](https://www.nature.com/natmachintell/)!
 - **02/2026** — Congratulations to Cuong and Masiko for receiving UROP fellowships for Spring 2026!
@@ -45,8 +45,8 @@ Grants, papers, talks, and milestones from the OUNLP Lab.
 - **10/2025** — New preprint "Rethinking On-policy Optimization for Query Augmentation" on [arXiv](https://arxiv.org/abs/2510.17139): the first systematic comparison of prompting- vs. RL-based query augmentation, plus a hybrid method (OPQE) that outperforms both.
 - **10/2025** — Participated in the NSF LEVEL-UP AI Round Table and contributed to the CRA report on [Developing Strategies to Increase Capacity in AI Education](https://cra.org/level-up-ai/#reports).
 - **10/2025** — Congratulations to Cuong Huynh! His undergraduate summer research on [text simplification](https://aclanthology.org/2025.tsar-1.19/) is accepted to the [TSAR 2025 Workshop @ EMNLP](https://tsar-workshop.github.io/program/).
-- **09/2025** — Our collaborative proposal on seismic simulation was awarded by Nvidia (4 Max-Q GPUs).
-- **09/2025** — Our proposal on small language models was awarded NSF ACCESS GPU credits.
+- **09/2025** — Awarded an NVIDIA Academic Grant (4 GPUs).
+- **09/2025** — Awarded NSF ACCESS GPU credits.
 - **08/2025** — Our paper using a state space model for [reservoir release](https://www.sciencedirect.com/science/article/abs/pii/S0022169425014830) is accepted in the Journal of Hydrology.
 - **08/2025** — Our paper "[Do LLMs Encode Frame Semantics? Evidence from Frame Identification](https://aclanthology.org/2025.emnlp-main.1499/)" is accepted to [EMNLP 2025](https://2025.emnlp.org/) (Main Conference)!
 - **08/2025** — Congratulations to Tiffany and Ava for receiving the Undergraduate Engineering Research Fellowship for Fall 2025!

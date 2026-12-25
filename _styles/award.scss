@@ -70,9 +70,91 @@
   white-space: nowrap;
 }
 
+// summary numbers at the top of the Awards page
+.award-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.award-stats a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 150px;
+  padding: 14px 20px;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--background);
+  border: solid 1px var(--light-gray);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow);
+}
+
+.award-stats .num {
+  font-family: var(--heading);
+  font-size: 1.8em;
+  font-weight: var(--semi-bold);
+  line-height: 1.1;
+  color: var(--primary);
+}
+
+.award-stats .lbl {
+  font-size: 0.85em;
+  color: var(--dark-gray);
+}
+
+// aggregated funder tiles (grants and support): logo + count + years + programs
+.funder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.funder {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  text-align: left;
+  background: var(--background);
+  border: solid 1px var(--light-gray);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow);
+}
+
+.funder-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.funder-name {
+  font-family: var(--heading);
+  font-weight: var(--semi-bold);
+}
+
+.funder-count {
+  color: var(--dark-gray);
+  font-size: 0.9em;
+}
+
+.funder-programs {
+  color: var(--gray);
+  font-size: 0.85em;
+}
+
 @media (max-width: 600px) {
   .award {
     flex-wrap: wrap;
+  }
+
+  .funder-grid {
+    grid-template-columns: 1fr;
   }
 
   .award-date {

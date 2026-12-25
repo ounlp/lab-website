@@ -50,7 +50,7 @@ Custom Liquid filters live in **`_plugins/*.rb`** (`data_filter`, `regex_*`, `ar
 - `_members/*.md` — one file per person; `role` (`pi`, `postdoc`, `phd`, `masters`, `undergrad`, `research-assistant`, `programmer`, `mascot`) and `alumni: true` drive the Team page filters.
 - `_data/sources.yaml` — publications you maintain (input to the cite pipeline).
 - `_data/projects.yaml` — projects; `group: featured` surfaces on homepage.
-- `_data/awards.yaml` — awards/grants/support shown on `/awards` (`awards/index.md`); `type` (`student`, `grant`, `support`) picks the section, `date` drives year grouping, `image` is the organization logo from `images/awards/` (wide lockup; falls back to `icon`). Rendered by `_includes/award.html` + `_styles/award.scss`. README has the field reference.
+- `_data/awards.yaml` — awards/grants/support shown on `/awards` (`awards/index.md`); `type` (`student`, `grant`, `support`) picks the section, `image` is the organization logo from `images/awards/` (wide lockup; falls back to `icon`). Student awards render one card each via `_includes/award.html`; grants and support are aggregated per `funder` by `_includes/funders.html` (logo, count, years, `program` names) and must never carry project titles, collaborators, or amounts. Styles in `_styles/award.scss`. README has the field reference.
 - `_data/types.yaml` — maps roles/citation types to icons + labels.
 - `_data/themes.yaml` — research-cluster keyword slugs; tags matching these render as highlighted "theme" chips and power the theme filter bar.
 - `_layouts/` — `default`, `home`, `member`, `post` (assigned via `defaults` in `_config.yaml`).

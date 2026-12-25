@@ -136,34 +136,43 @@ Open `_data/projects.yaml` and add a new entry:
 
 ### Adding Awards
 
-Awards, grants, and compute/industry support are listed on the **Awards** page (`/awards`) and defined in `_data/awards.yaml`. Entries are grouped into three sections by `type`, and within each section by year.
+Awards, grants, and compute/industry support are listed on the **Awards** page (`/awards`) and defined in `_data/awards.yaml`. `type` picks the section. Student awards are shown one card per award, grouped by year. Grants and support are **aggregated per funder** (logo, number of awards, years, program names) so that project titles, collaborators, and amounts are never published.
 
-**To add an award:**
-
-Open `_data/awards.yaml` and add a new entry under the matching section comment:
+**Student award:**
 
 ```yaml
-- type: student            # student | grant | support
+- type: student
   date: 2026-09-01         # YYYY-MM-DD; drives year grouping and order
   title: STAR-D Mini-Grant
   image: images/awards/ou.png
-  subtitle: Yiming Liu     # recipients, or the awarding body for grants
+  subtitle: Yiming Liu     # recipients
   description: Departmental Stimulation & Translation of Academic Research (STAR-D).
   link: https://example.org/program-page
   icon: fa-solid fa-award  # fallback when no image is given
 ```
 
-**Award fields:**
+**Grant or support (one entry per award; the page merges entries with the same `funder`):**
+
+```yaml
+- type: grant              # grant | support
+  date: 2026-05-01
+  funder: OU ICAST         # display name; entries with the same funder become one tile
+  program: 2026 Seed Grant # generic program name only, no project title
+  image: images/awards/icast.png
+  link: https://www.ou.edu/icast/
+  icon: fa-solid fa-seedling
+```
+
+**Fields:**
 - `type` (required): `student` (Student Awards), `grant` (Grants & Funding), or `support` (Compute & Industry Support)
-- `date` (required): Used for the year heading and sort order; the card shows month and year
-- `title` (required): Name of the award or program
-- `image` (optional): Organization logo, shown as a 120×48 badge; put new logos in `images/awards/` as horizontal (wide) lockups on a transparent or white background, about 480 px wide
-- `subtitle` (optional): Recipient names for student awards, awarding organization for grants and support
-- `description` (optional): One extra line, e.g. what the grant funds (markdown supported)
+- `date` (required): Sort order and the year(s) shown
+- `title` / `subtitle` / `description` (student only): Award name, recipients, one extra line (markdown supported)
+- `funder` / `program` (grant and support only): Sponsor display name and generic program name
+- `image` (optional): Organization logo, shown as a 180×72 badge; put new logos in `images/awards/` as horizontal (wide) lockups on a transparent or white background, about 480 px wide
 - `link` (optional): Program or announcement page
 - `icon` (optional): Font Awesome 6 class used when no `image` is set
 
-Logos already available: `ou.png`, `icast.png`, `oulibraries.png`, `nsf.png`, `nairr.png`, `access.png`, `aces.png`, `sigdial.png`, `nvidia.png`, `modal.png`.
+Logos already available: `ou.png`, `icast.png`, `oulibraries.png`, `nsf.png`, `nairr.png`, `access.png`, `aces.png`, `sigdial.png`, `nvidia.png`, `modal.png`, `thinkingmachines.png`.
 
 Most awards are also worth a one-line entry on the News page (`news/index.md`).
 

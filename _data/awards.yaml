@@ -3,9 +3,13 @@
 #
 # type: student | grant | support   (drives which section an entry appears in)
 # date: used for year grouping and ordering (YYYY-MM-DD)
-# subtitle: recipients or awarding body
 # icon: Font Awesome 6 class (fallback when no image is given)
 # image: organization logo (wide wordmark) shown in place of the icon
+#
+# Student awards: title + subtitle (recipients), shown one card per award.
+# Grants and support: funder + program only. The page aggregates them per
+# funder (logo, number of awards, years, programs) and never shows project
+# titles, collaborators, or amounts.
 
 # ---------- Student awards ----------
 
@@ -67,82 +71,78 @@
   subtitle: Masiko Mamba
   icon: fa-solid fa-medal
 
-# ---------- Grants & funding ----------
+# ---------- Grants & funding (aggregated per funder) ----------
 
 - type: grant
   date: 2026-05-01
-  title: "ViTal Mind: Benchmarking a Deployed Dialectical AI Platform for Research-Grade Health Literacy and Evidence-Grounded Behavior Change Across Oklahoma"
+  funder: OU ICAST
+  program: 2026 Seed Grant
   image: images/awards/icast.png
-  subtitle: OU Institute for Community and Society Transformation (ICAST) 2026 Seed Grant
-  description: "PIs: Samuel Cheng, Dan Li, Zhamak Khorgami, Shangqing Zhao, Jie Cao"
-  link: https://www.ou.edu/icast/news-events/2026/icast-2026-seed-grant-awardees
+  link: https://www.ou.edu/icast/
   icon: fa-solid fa-seedling
 
 - type: grant
   date: 2026-05-01
-  title: Pairing Multimedia Content Informed by Adult Learning Pedagogical Principles with Multimodal LLMs for Personalized Health Education in Rare Pediatric Lung Disease
+  funder: NSF ART InTRO
+  program: Scoping Translational Research grant
   image: images/awards/nsf.png
-  subtitle: NSF ART InTRO Scoping Translational Research
-  description: "PIs: Ann Gettys, Jie Cao, Mohammad Shams"
-  link: https://www.ou.edu/research-norman/centers-institutes/cross-cutting-foundations/art-translational-research/rfps
+  link: https://www.ou.edu/research-norman/centers-institutes/cross-cutting-foundations/art-translational-research
   icon: fa-solid fa-diagram-project
 
 - type: grant
   date: 2026-05-01
-  title: "Do AI-Powered Client Simulations Improve Counselor Trainees’ Competence? A Randomized Controlled Trial"
+  funder: ACES
+  program: 2026 Small Grant
   image: images/awards/aces.png
-  subtitle: Association for Counselor Education and Supervision (ACES) 2026 Small Grant
-  description: "PIs: Dan Li, Jie Cao, Shangqing Zhao, Samuel Cheng"
-  link: https://publichealth.ouhsc.edu/about/news-and-events/details/hudson-college-researcher-leads-interdisciplinary-team-awarded-aces-ai-research-grant
+  link: https://acesonline.net/aces-research-grant-news/
   icon: fa-solid fa-comments
 
 - type: grant
   date: 2025-04-01
-  title: OU Alternative Textbook Grant
+  funder: OU Libraries
+  program: Alternative Textbook Grant
   image: images/awards/oulibraries.png
-  subtitle: University of Oklahoma Libraries
-  description: Open course materials on recent advances in LLMs and agentic AI.
   link: https://libraries.ou.edu/our-libraries/news/ou-libraries-awards-alternative-textbook-grants
   icon: fa-solid fa-book-open
 
-# ---------- Compute & industry support ----------
+# ---------- Compute & industry support (aggregated per funder) ----------
 
 - type: support
   date: 2026-09-01
-  title: Input Rewriting for Dialog Act Tagging
+  funder: NAIRR Pilot
+  program: Computing allocation
   image: images/awards/nairr.png
-  subtitle: National Artificial Intelligence Research Resource (NAIRR) Pilot computing allocation
   link: https://nairrpilot.org/
   icon: fa-solid fa-server
 
 - type: support
   date: 2026-05-01
-  title: Modal Computing Credits
+  funder: Modal
+  program: Computing credits
   image: images/awards/modal.png
-  subtitle: Modal
   link: https://modal.com/
   icon: fa-solid fa-cloud
 
 - type: support
   date: 2025-11-01
-  title: Tinker Teaching Grant
+  funder: Thinking Machines
+  program: Tinker Teaching Grant
   image: images/awards/thinkingmachines.png
-  subtitle: Thinking Machines
   link: https://thinkingmachines.ai/blog/tinker-research-and-teaching-grants/
   icon: fa-solid fa-chalkboard-user
 
 - type: support
   date: 2025-09-01
-  title: NVIDIA Academic Grant
+  funder: NVIDIA
+  program: Academic Grant (4 GPUs)
   image: images/awards/nvidia.png
-  subtitle: NVIDIA
-  description: Four Max-Q GPUs for a collaborative proposal on seismic simulation.
+  link: https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/
   icon: fa-solid fa-microchip
 
 - type: support
   date: 2025-09-01
-  title: NSF ACCESS GPU Credits
+  funder: NSF ACCESS
+  program: GPU credits
   image: images/awards/access.png
-  subtitle: NSF ACCESS
-  description: Compute allocation for a proposal on small language models.
+  link: https://access-ci.org/
   icon: fa-solid fa-server

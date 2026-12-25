@@ -10,6 +10,15 @@ nav:
 Honors earned by our students, grants that fund our research, and the computing and
 industry support that makes it possible.
 
+{% assign _student = site.data.awards | where: "type", "student" %}
+{% assign _grant = site.data.awards | where: "type", "grant" %}
+{% assign _support = site.data.awards | where: "type", "support" %}
+<div class="award-stats">
+  <a href="#student-awards"><span class="num">{{ _student.size }}</span><span class="lbl">student awards</span></a>
+  <a href="#grants--funding"><span class="num">{{ _grant.size }}</span><span class="lbl">research grants</span></a>
+  <a href="#compute--industry-support"><span class="num">{{ _support.size }}</span><span class="lbl">compute &amp; industry supports</span></a>
+</div>
+
 {%
   include button.html
   link="awards/#student-awards"
@@ -45,10 +54,12 @@ industry support that makes it possible.
 
 ## {% include icon.html icon="fa-solid fa-landmark" %}Grants & Funding
 
-{% include list.html data="awards" component="award" filter="type == 'grant'" %}
+Research funding by sponsor. Project details are shared on request.
+
+{% include funders.html type="grant" %}
 
 {% include section.html %}
 
 ## {% include icon.html icon="fa-solid fa-microchip" %}Compute & Industry Support
 
-{% include list.html data="awards" component="award" filter="type == 'support'" %}
+{% include funders.html type="support" %}
