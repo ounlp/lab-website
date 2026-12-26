@@ -60,7 +60,7 @@ industry support that makes it possible.
 
 ## {% include icon.html icon="fa-solid fa-landmark" %}Grants & Funding
 
-Research funding by sponsor. Not every grant is listed here; project details are shared on request.
+Research funding by sponsor.
 
 {% include funders.html type="grant" %}
 
