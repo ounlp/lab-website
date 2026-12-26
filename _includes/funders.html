@@ -3,7 +3,7 @@
   programs). Fed by _data/awards.yaml entries of the given type. No project
   titles or collaborators are rendered on purpose.
 {% endcomment %}
-{% assign _items = site.data.awards | where: "type", include.type | sort: "date" | reverse %}
+{% assign _items = site.data.awards | where: "type", include.type | where_exp: "a", "a.unlisted != true" | sort: "date" | reverse %}
 {% assign _groups = _items | group_by: "funder" %}
 
 <div class="funder-grid">
