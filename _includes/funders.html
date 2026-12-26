@@ -1,7 +1,7 @@
 {% comment %}
-  Aggregated funding tiles: one tile per funder (logo, number of awards, years,
-  programs). Fed by _data/awards.yaml entries of the given type. No project
-  titles or collaborators are rendered on purpose.
+  Sponsor logo wall: one logo per funder, linked to the sponsor's site.
+  Fed by _data/awards.yaml entries of the given type. No counts, project
+  titles, programs, or collaborators are rendered on purpose.
 {% endcomment %}
 {% assign _items = site.data.awards | where: "type", include.type | where_exp: "a", "a.unlisted != true" | sort: "date" | reverse %}
 {% assign _groups = _items | group_by: "funder" %}
@@ -9,25 +9,12 @@
 <div class="funder-grid">
   {% for g in _groups %}
     {% assign first = g.items | first %}
-    {% capture _years %}{% for a in g.items %}{{ a.date | date: "%Y" }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
-    {% assign years = _years | split: "," | uniq | join: ", " %}
-    {% capture _programs %}{% for a in g.items %}{{ a.program }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% endcapture %}
-    {% assign programs = _programs | split: "|" | uniq | join: " · " %}
-    <div class="funder">
-      <div class="award-icon" {% if first.image %}data-logo="true"{% endif %}>
-        {% if first.image %}
-          <img src="{{ first.image | relative_url | uri_escape }}" alt="" loading="lazy">
-        {% else %}
-          {% include icon.html icon=first.icon %}
-        {% endif %}
-      </div>
-      <div class="funder-text">
-        <span class="funder-name">
-          {% if first.link %}<a href="{{ first.link }}" target="_blank" rel="noopener">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}
-        </span>
-        <span class="funder-count">{{ g.items.size }} {% if g.items.size == 1 %}award{% else %}awards{% endif %} · {{ years }}</span>
-        <span class="funder-programs">{{ programs }}</span>
-      </div>
-    </div>
+    {% if first.link %}<a class="funder" href="{{ first.link }}" target="_blank" rel="noopener" title="{{ g.name }}">{% else %}<div class="funder" title="{{ g.name }}">{% endif %}
+      {% if first.image %}
+        <img src="{{ first.image | relative_url | uri_escape }}" alt="{{ g.name }}" loading="lazy">
+      {% else %}
+        {% include icon.html icon=first.icon %}<span class="funder-name">{{ g.name }}</span>
+      {% endif %}
+    {% if first.link %}</a>{% else %}</div>{% endif %}
   {% endfor %}
 </div>

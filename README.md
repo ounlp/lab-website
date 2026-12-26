@@ -136,7 +136,7 @@ Open `_data/projects.yaml` and add a new entry:
 
 ### Adding Awards
 
-Awards, grants, and compute/industry support are listed on the **Awards** page (`/awards`) and defined in `_data/awards.yaml`. `type` picks the section. Student awards are shown one card per award, grouped by year. Grants and support are **aggregated per funder** (logo, number of awards, years, program names) so that project titles, collaborators, and amounts are never published.
+Awards, grants, and compute/industry support are listed on the **Awards** page (`/awards`) and defined in `_data/awards.yaml`. `type` picks the section. Student awards are shown one card per award, grouped by year. Grants and support are shown as a **logo wall, one linked logo per funder** (no counts, years, or program names; entries with `unlisted: true` only add to the summary numbers) so that project titles, collaborators, and amounts are never published.
 
 **Student award:**
 
