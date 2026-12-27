@@ -1,0 +1,329 @@
+/* Soft-UI skin, light and dark. Loaded after every .scss in this folder
+   (see _includes/styles.html), so it only overrides. One surface colour per
+   mode; cards are lighter slabs lit from the top-left, inputs and tracks are
+   cut into the surface, orange is kept for small marks. The rules only use the
+   --su-* tokens below. The sliding menu thumb is _scripts/soft-ui.js.
+   Delete both files to get the previous look back. */
+
+:root:not([data-dark="true"]) {
+  --su-bg: #e1e4ea;
+  --su-face: #eceef2;
+  --su-ink: #262a31;
+  --su-muted: #566070;
+  --su-accent: #f0653a;
+  --su-accent-ink: #a83c10;
+  --su-hi: rgba(255, 255, 255, 0.92);
+  --su-lo: rgba(163, 174, 194, 0.72);
+  --su-line: rgba(163, 174, 194, 0.42);
+  --su-tint: rgba(163, 174, 194, 0.22);
+  --su-bar: rgba(225, 228, 234, 0.9);
+}
+:root[data-dark="true"] {
+  --su-bg: #1c2028;
+  --su-face: #232831;
+  --su-ink: #e7eaf0;
+  --su-muted: #9aa3af;
+  --su-accent: #f0653a;
+  --su-accent-ink: #ff9466;
+  --su-hi: rgba(255, 255, 255, 0.05);
+  --su-lo: rgba(0, 0, 0, 0.5);
+  --su-line: rgba(255, 255, 255, 0.08);
+  --su-tint: rgba(255, 255, 255, 0.06);
+  --su-bar: rgba(28, 32, 40, 0.88);
+}
+:root[data-dark] {
+  --su-raise: -10px -10px 24px var(--su-hi), 12px 12px 28px var(--su-lo);
+  --su-raise-md: -6px -6px 14px var(--su-hi), 7px 7px 16px var(--su-lo);
+  --su-raise-sm: -3px -3px 8px var(--su-hi), 4px 4px 10px var(--su-lo);
+  --su-well: inset 4px 4px 9px var(--su-lo), inset -4px -4px 9px var(--su-hi);
+  --su-well-sm: inset 2px 2px 5px var(--su-lo), inset -2px -2px 5px var(--su-hi);
+  --su-ease: 0.28s cubic-bezier(0.3, 0.7, 0.2, 1);
+
+  /* inner pages (-theme.scss) */
+  --background: var(--su-bg);
+  --background-alt: var(--su-bg);
+  --text: var(--su-ink);
+  --gray: var(--su-muted);
+  --light-gray: var(--su-line);
+  --shadow: var(--su-raise-md);
+  /* home page (home.scss) */
+  --paper: var(--su-bg);
+  --paper-2: var(--su-bg);
+  --line: var(--su-line);
+  --ink: var(--su-ink);
+  --muted: var(--su-muted);
+}
+/* home.scss sets its dark tokens on .home-page itself, so repeat them there */
+:root[data-dark="true"] .home-page {
+  --paper: var(--su-bg);
+  --paper-2: var(--su-bg);
+  --line: var(--su-line);
+  --ink: var(--su-ink);
+}
+
+:root[data-dark] body,
+:root[data-dark] .home-page {
+  background: var(--su-bg);
+  color: var(--su-ink);
+}
+:root[data-dark] header.home-header {
+  background: var(--su-bar);
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+:root[data-dark] .news-band,
+:root[data-dark] .team-band {
+  background: var(--su-bg);
+  border-color: transparent;
+}
+
+/* ---- raised slabs ---- */
+:root[data-dark] .area,
+:root[data-dark] .person:not(.more),
+:root[data-dark] .card,
+:root[data-dark] .citation,
+:root[data-dark] .award,
+:root[data-dark] .award-stats a,
+:root[data-dark] .funder {
+  border-color: transparent;
+  border-radius: 24px;
+  background: var(--su-face);
+  box-shadow: var(--su-raise-md);
+  transition: box-shadow var(--su-ease), transform var(--su-ease);
+}
+:root[data-dark] .area,
+:root[data-dark] .card {
+  border-radius: 28px;
+  box-shadow: var(--su-raise);
+}
+:root[data-dark] .area:hover,
+:root[data-dark] .card:hover,
+:root[data-dark] .person:not(.more):hover,
+:root[data-dark] .funder:hover,
+:root[data-dark] .award-stats a:hover {
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: -12px -12px 28px var(--su-hi), 16px 16px 34px var(--su-lo);
+}
+:root[data-dark] .funder:active,
+:root[data-dark] .award-stats a:active {
+  transform: none;
+  box-shadow: var(--su-well);
+}
+:root[data-dark] .citation {
+  margin: 20px 0;
+}
+:root[data-dark] .home-page .feature .media {
+  border-color: transparent;
+  border-radius: 28px;
+  box-shadow: var(--su-raise);
+}
+:root[data-dark] .portrait-image {
+  box-shadow: var(--su-raise-md);
+}
+/* light: figures and logos drawn on white sit on the slab instead of in a
+   white box. dark: logo tiles stay white so dark logos remain readable. */
+:root:not([data-dark="true"]) .citation-image img,
+:root:not([data-dark="true"]) .award-icon img,
+:root:not([data-dark="true"]) .funder img {
+  mix-blend-mode: multiply;
+}
+:root[data-dark="true"] .funder {
+  background: #ffffff;
+}
+
+/* ---- wells ---- */
+:root[data-dark] .area .ic {
+  border-radius: 50%;
+  background: var(--su-face);
+  box-shadow: var(--su-well-sm);
+  color: var(--su-accent);
+}
+:root[data-dark] .award-icon,
+:root[data-dark] .award-icon[data-logo="true"] {
+  border-color: transparent;
+  border-radius: 16px;
+  background: var(--su-face);
+  box-shadow: var(--su-well-sm);
+}
+:root[data-dark="true"] .award-icon[data-logo="true"] {
+  background: #ffffff;
+  box-shadow: none;
+}
+:root[data-dark] .news-list {
+  padding: 12px 28px;
+  border-radius: 26px;
+  background: var(--su-face);
+  box-shadow: var(--su-well);
+}
+:root[data-dark] .news-date {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.02em;
+  color: var(--su-muted);
+}
+:root[data-dark] .news-date::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--su-accent);
+  vertical-align: middle;
+}
+:root[data-dark] .search-box .search-input {
+  padding-left: 20px;
+  border-color: transparent;
+  border-radius: 999px;
+  background: var(--su-face);
+  box-shadow: var(--su-well-sm);
+}
+:root[data-dark] details {
+  border-color: transparent;
+  border-radius: 16px;
+  background: var(--su-face);
+  box-shadow: var(--su-well-sm);
+}
+:root[data-dark] summary:hover,
+:root[data-dark] details[open] summary {
+  background: var(--su-tint);
+}
+
+/* ---- menu: a track cut into the bar; the thumb slides (soft-ui.js) ---- */
+@media (min-width: 901px) {
+  :root[data-dark] .home-header .hp-nav {
+    position: relative;
+    gap: 2px;
+    padding: 5px;
+    border-radius: 999px;
+    background: var(--su-bg);
+    box-shadow: var(--su-well-sm);
+  }
+  :root[data-dark] .home-header .hp-nav a {
+    position: relative;
+    z-index: 1;
+    border-radius: 999px;
+    background: none;
+    color: var(--su-muted);
+    transition: color var(--su-ease);
+  }
+  :root[data-dark] .home-header .hp-nav a:hover,
+  :root[data-dark] .home-header .hp-nav a.su-here {
+    background: none;
+    color: var(--su-ink);
+  }
+  :root[data-dark] .su-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 999px;
+    background: var(--su-face);
+    box-shadow: var(--su-raise-sm);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--su-ease), width var(--su-ease), opacity var(--su-ease);
+  }
+}
+@media (max-width: 900px) {
+  :root[data-dark] .home-header .hp-nav {
+    border-color: transparent;
+    border-radius: 22px;
+    background: var(--su-face);
+    box-shadow: var(--su-raise-md);
+  }
+  :root[data-dark] .home-header .nav-toggle {
+    border-color: transparent;
+    background: var(--su-face);
+    box-shadow: var(--su-raise-sm);
+  }
+}
+.su-thumb {
+  display: none;
+}
+@media (min-width: 901px) {
+  :root[data-dark] .su-thumb {
+    display: block;
+  }
+}
+
+/* ---- buttons and chips: raised pills that press in ---- */
+:root[data-dark] .home-page .btn,
+:root[data-dark] .home-page .btn.ghost,
+:root[data-dark] .button:not([data-style="bare"]) {
+  border-color: transparent;
+  border-radius: 999px;
+  background: var(--su-face);
+  color: var(--su-ink);
+  box-shadow: var(--su-raise-sm);
+  transition: box-shadow var(--su-ease), color var(--su-ease);
+}
+:root[data-dark] .home-page .btn:hover,
+:root[data-dark] .home-page .btn.ghost:hover,
+:root[data-dark] .button:not([data-style="bare"]):hover {
+  border-color: transparent;
+  background: var(--su-face);
+  color: var(--su-ink);
+  transform: none;
+  box-shadow: var(--su-raise-md);
+}
+:root[data-dark] .home-page .btn:active,
+:root[data-dark] .button:not([data-style="bare"]):active {
+  box-shadow: var(--su-well-sm);
+}
+:root[data-dark] .home-page .btn svg,
+:root[data-dark] .home-page .btn i {
+  color: var(--su-accent);
+}
+:root[data-dark] .tag {
+  background: var(--su-face);
+  color: var(--su-ink);
+  box-shadow: -2px -2px 5px var(--su-hi), 2px 2px 6px var(--su-lo);
+  transition: box-shadow var(--su-ease);
+}
+:root[data-dark] .tag:hover {
+  background: var(--su-face);
+  box-shadow: var(--su-well-sm);
+}
+/* research-theme chips are the pressed ones */
+:root[data-dark] .tag[data-theme],
+:root[data-dark] .tag[data-theme]:hover {
+  background: var(--su-face);
+  color: var(--su-ink);
+  box-shadow: var(--su-well-sm);
+}
+
+/* ---- type: big light numerals, quiet labels, orange for small marks ---- */
+:root[data-dark] .award-stats .num {
+  font-weight: 300;
+  font-size: 3.2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--su-ink);
+}
+:root[data-dark] .award-stats .lbl {
+  color: var(--su-muted);
+}
+:root[data-dark] .hp-hero h1 .accent,
+:root[data-dark] .area p.sub,
+:root[data-dark] .hp-sec .sec-head .label {
+  color: var(--su-accent-ink);
+}
+
+/* hero subtitle: the generic .tag chip style leaked onto it as a wide bar */
+.hp-hero .tag,
+:root[data-dark] .hp-hero .tag {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  white-space: normal;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-dark] .su-thumb,
+  :root[data-dark] .area,
+  :root[data-dark] .card {
+    transition: none;
+  }
+}
