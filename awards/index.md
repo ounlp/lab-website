@@ -25,6 +25,33 @@ industry support that makes it possible.
   <a href="#compute--industry-support"><span class="num">{{ _support.size }}</span><span class="lbl">compute &amp; industry supports</span></a>
 </div>
 
+{% comment %} by-year breakdown, from the first award year through the current year (a new year starts at zero) {% endcomment %}
+{% assign _this_year = site.time | date: "%Y" | plus: 0 %}
+{% assign _oldest = site.data.awards | sort: "date" | first %}
+{% assign _first_year = _oldest.date | date: "%Y" | plus: 0 %}
+<table class="award-years">
+  <thead>
+    <tr>
+      <th></th>
+      {% for y in (_first_year.._this_year) %}<th{% if y == _this_year %} class="now"{% endif %}>{{ y }}{% if y == _this_year %}<span class="tag">new start</span>{% endif %}</th>{% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Student awards</th>
+      {% for y in (_first_year.._this_year) %}{% assign _n = 0 %}{% for a in _student %}{% assign _ay = a.date | date: "%Y" | plus: 0 %}{% if _ay == y %}{% assign _names = a.subtitle | default: "" | split: "," %}{% assign _n = _n | plus: _names.size %}{% endif %}{% endfor %}<td>{{ _n }}</td>{% endfor %}
+    </tr>
+    <tr>
+      <th>Research grants</th>
+      {% for y in (_first_year.._this_year) %}{% assign _n = 0 %}{% for a in _grant %}{% assign _ay = a.date | date: "%Y" | plus: 0 %}{% if _ay == y %}{% assign _n = _n | plus: 1 %}{% endif %}{% endfor %}<td>{{ _n }}</td>{% endfor %}
+    </tr>
+    <tr>
+      <th>Compute &amp; industry support</th>
+      {% for y in (_first_year.._this_year) %}{% assign _n = 0 %}{% for a in _support %}{% assign _ay = a.date | date: "%Y" | plus: 0 %}{% if _ay == y %}{% assign _n = _n | plus: 1 %}{% endif %}{% endfor %}<td>{{ _n }}</td>{% endfor %}
+    </tr>
+  </tbody>
+</table>
+
 {%
   include button.html
   link="awards/#student-awards"

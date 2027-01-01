@@ -106,6 +106,56 @@
   color: var(--dark-gray);
 }
 
+// awards by year: compact table, current year highlighted as a fresh start
+.award-years {
+  width: auto;
+  margin: 0 auto 24px;
+  font-size: 0.95em;
+  border-collapse: collapse;
+}
+
+.award-years th,
+.award-years td {
+  padding: 8px 18px;
+  text-align: center;
+  border: none;
+  border-bottom: solid 1px var(--light-gray);
+}
+
+.award-years tbody th {
+  text-align: left;
+  font-weight: var(--regular);
+  color: var(--dark-gray);
+}
+
+.award-years thead th {
+  font-family: var(--heading);
+  font-weight: var(--semi-bold);
+  color: var(--text);
+  border-bottom: solid 2px var(--light-gray);
+}
+
+.award-years td {
+  font-family: var(--heading);
+  font-weight: var(--semi-bold);
+  color: var(--primary);
+}
+
+.award-years thead th.now {
+  color: var(--primary);
+}
+
+.award-years .tag {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--body);
+  font-size: 0.7em;
+  font-weight: var(--regular);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dark-gray);
+}
+
 // sponsor logo wall (grants and support): one linked logo per funder
 .funder-grid {
   display: grid;
