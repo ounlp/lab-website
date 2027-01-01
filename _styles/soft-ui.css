@@ -370,7 +370,7 @@
 /* timeline rail: soft line, ink nodes, orange hollow node for the current year */
 :root[data-dark] .year-rail .node::before,
 :root[data-dark] .year-card::before {
-  background: var(--su-lo);
+  background: var(--su-muted);
 }
 :root[data-dark] .year-rail .node::after {
   background: var(--su-ink);
@@ -395,7 +395,7 @@
 }
 :root[data-dark] .year-card .total {
   font-weight: 300;
-  font-size: 2.4rem;
+  font-size: 1.9rem;
   letter-spacing: -0.03em;
   color: var(--su-ink);
 }
