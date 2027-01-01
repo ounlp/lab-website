@@ -15,7 +15,7 @@
 # ---------- Student awards ----------
 
 - type: student
-  date: 2026-11-01
+  date: 2027-01-01
   title: Undergraduate Research Opportunities Program (UROP) Fellowship, Spring 2027
   image: images/awards/ou.png
   subtitle: Addison Lin
@@ -105,17 +105,6 @@
   image: images/awards/oulibraries.png
   link: https://libraries.ou.edu/our-libraries/news/ou-libraries-awards-alternative-textbook-grants
   icon: fa-solid fa-book-open
-
-# Research grants counted in the summary numbers but not listed by sponsor
-# (unlisted: true). Keep these entries free of sponsor, program, title, or amount.
-
-- type: grant
-  date: 2026-12-01
-  unlisted: true
-
-- type: grant
-  date: 2026-12-01
-  unlisted: true
 
 # ---------- Compute & industry support (aggregated per funder) ----------
 
