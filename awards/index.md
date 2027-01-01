@@ -20,9 +20,9 @@ industry support that makes it possible.
   {% assign _recipients = _recipients | plus: _names.size %}
 {% endfor %}
 <div class="award-stats">
-  <a href="#student-awards"><span class="num">{{ _recipients }}</span><span class="lbl"><i class="dot s"></i>student awards</span></a>
-  <a href="#grants--funding"><span class="num">{{ _grant.size }}</span><span class="lbl"><i class="dot g"></i>research grants</span></a>
-  <a href="#compute--industry-support"><span class="num">{{ _support.size }}</span><span class="lbl"><i class="dot c"></i>compute &amp; industry supports</span></a>
+  <a class="s" href="#student-awards"><span class="num">{{ _recipients }}</span><span class="lbl">student awards</span></a>
+  <a class="g" href="#grants--funding"><span class="num">{{ _grant.size }}</span><span class="lbl">research grants</span></a>
+  <a class="c" href="#compute--industry-support"><span class="num">{{ _support.size }}</span><span class="lbl">compute &amp; industry supports</span></a>
 </div>
 
 {% comment %} by-year cards, newest first, from the first award year through the current year (a new year starts at zero) {% endcomment %}
@@ -36,7 +36,7 @@ industry support that makes it possible.
     {% assign _c = 0 %}{% for a in _support %}{% assign _ay = a.date | date: "%Y" | plus: 0 %}{% if _ay == y %}{% assign _c = _c | plus: 1 %}{% endif %}{% endfor %}
     {% assign _t = _s | plus: _g | plus: _c %}
     <div class="year-card{% if y == _this_year %} now{% endif %}">
-      <span class="year">{{ y }}{% if y == _this_year %}<span class="tag">new start</span>{% endif %}</span>
+      <span class="year">{{ y }}{% if y == _this_year %}<span class="fresh">new start</span>{% endif %}</span>
       <span class="total">{{ _t }}</span>
       <span class="bar{% if _t == 0 %} empty{% endif %}">{% if _s > 0 %}<i class="s" style="flex-grow:{{ _s }}"></i>{% endif %}{% if _g > 0 %}<i class="g" style="flex-grow:{{ _g }}"></i>{% endif %}{% if _c > 0 %}<i class="c" style="flex-grow:{{ _c }}"></i>{% endif %}</span>
       <span class="counts"><span title="student awards"><i class="dot s"></i>{{ _s }}</span><span title="research grants"><i class="dot g"></i>{{ _g }}</span><span title="compute &amp; industry support"><i class="dot c"></i>{{ _c }}</span></span>

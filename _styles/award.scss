@@ -102,12 +102,18 @@
 }
 
 .award-stats .lbl {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   font-size: 0.85em;
   color: var(--dark-gray);
 }
+
+// each summary tile takes its category color (top edge + number), which also
+// keys the bar segments and counts in the year cards below
+.award-stats a.s { border-top: solid 4px var(--highlight); }
+.award-stats a.g { border-top: solid 4px var(--primary); }
+.award-stats a.c { border-top: solid 4px var(--gray); }
+.award-stats a.s .num { color: var(--highlight); }
+.award-stats a.g .num { color: var(--primary); }
+.award-stats a.c .num { color: var(--gray); }
 
 // awards by year: one card per year (newest first) in the summary-tile style;
 // the current year is a dashed "new start" card
@@ -148,7 +154,7 @@
   text-align: center;
 }
 
-.year-card .tag {
+.year-card .fresh {
   display: block;
   font-family: var(--body);
   font-size: 0.7em;
@@ -208,8 +214,6 @@
   gap: 5px;
 }
 
-// one dot color per award kind: summary tiles double as the legend for the year cards
-.award-stats .dot,
 .year-card .dot {
   flex-shrink: 0;
   width: 8px;
@@ -218,9 +222,9 @@
 }
 
 // one color per award kind, shared by the bar segments and the legend dots
-.award-stats .s, .year-card .s { background: var(--highlight); }
-.award-stats .g, .year-card .g { background: var(--primary); }
-.award-stats .c, .year-card .c { background: var(--gray); }
+.year-card .s { background: var(--highlight); }
+.year-card .g { background: var(--primary); }
+.year-card .c { background: var(--gray); }
 
 // sponsor logo wall (grants and support): one linked logo per funder
 .funder-grid {

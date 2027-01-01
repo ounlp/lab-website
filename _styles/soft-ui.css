@@ -327,3 +327,51 @@
     transition: none;
   }
 }
+
+/* ---- awards: summary tiles take their category colour (top edge + numeral);
+   year cards are raised slabs, the current year is an empty well ---- */
+:root[data-dark] .award-stats a {
+  border-top: solid 4px transparent;
+}
+:root[data-dark] .award-stats a.s { border-top-color: var(--highlight); }
+:root[data-dark] .award-stats a.g { border-top-color: var(--primary); }
+:root[data-dark] .award-stats a.c { border-top-color: var(--gray); }
+:root[data-dark] .award-stats a.s .num { color: var(--highlight); }
+:root[data-dark] .award-stats a.g .num { color: var(--primary); }
+:root[data-dark] .award-stats a.c .num { color: var(--gray); }
+
+:root[data-dark] .year-card {
+  border-color: transparent;
+  border-radius: 24px;
+  background: var(--su-face);
+  box-shadow: var(--su-raise-md);
+  transition: box-shadow var(--su-ease), transform var(--su-ease);
+}
+:root[data-dark] .year-card:hover {
+  transform: translateY(-2px);
+  box-shadow: -12px -12px 28px var(--su-hi), 16px 16px 34px var(--su-lo);
+}
+:root[data-dark] .year-card.now,
+:root[data-dark] .year-card.now:hover {
+  transform: none;
+  box-shadow: var(--su-well);
+}
+:root[data-dark] .year-card .year {
+  color: var(--su-ink);
+}
+:root[data-dark] .year-card .total {
+  font-weight: 300;
+  font-size: 2.4rem;
+  letter-spacing: -0.03em;
+  color: var(--su-ink);
+}
+:root[data-dark] .year-card .fresh,
+:root[data-dark] .year-card .counts,
+:root[data-dark] .year-card.now .total {
+  color: var(--su-muted);
+}
+:root[data-dark] .year-card .bar.empty {
+  border: none;
+  background: var(--su-tint);
+  box-shadow: var(--su-well-sm);
+}
