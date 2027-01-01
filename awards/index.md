@@ -20,9 +20,9 @@ industry support that makes it possible.
   {% assign _recipients = _recipients | plus: _names.size %}
 {% endfor %}
 <div class="award-stats">
-  <a href="#student-awards"><span class="num">{{ _recipients }}</span><span class="lbl">student awards</span></a>
-  <a href="#grants--funding"><span class="num">{{ _grant.size }}</span><span class="lbl">research grants</span></a>
-  <a href="#compute--industry-support"><span class="num">{{ _support.size }}</span><span class="lbl">compute &amp; industry supports</span></a>
+  <a href="#student-awards"><span class="num">{{ _recipients }}</span><span class="lbl"><i class="dot s"></i>student awards</span></a>
+  <a href="#grants--funding"><span class="num">{{ _grant.size }}</span><span class="lbl"><i class="dot g"></i>research grants</span></a>
+  <a href="#compute--industry-support"><span class="num">{{ _support.size }}</span><span class="lbl"><i class="dot c"></i>compute &amp; industry supports</span></a>
 </div>
 
 {% comment %} by-year cards, newest first, from the first award year through the current year (a new year starts at zero) {% endcomment %}
@@ -43,7 +43,6 @@ industry support that makes it possible.
     </div>
   {% endfor %}
 </div>
-<p class="year-legend"><span><i class="dot s"></i>student awards</span><span><i class="dot g"></i>research grants</span><span><i class="dot c"></i>compute &amp; industry support</span></p>
 
 {%
   include button.html
