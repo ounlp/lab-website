@@ -29,6 +29,9 @@ industry support that makes it possible.
 {% assign _this_year = site.time | date: "%Y" | plus: 0 %}
 {% assign _oldest = site.data.awards | sort: "date" | first %}
 {% assign _first_year = _oldest.date | date: "%Y" | plus: 0 %}
+<div class="year-rail" aria-hidden="true">
+  {% for y in (_first_year.._this_year) reversed %}<span class="node{% if y == _this_year %} now{% endif %}">{{ y }}</span>{% endfor %}
+</div>
 <div class="year-cards">
   {% for y in (_first_year.._this_year) reversed %}
     {% assign _s = 0 %}{% for a in _student %}{% assign _ay = a.date | date: "%Y" | plus: 0 %}{% if _ay == y %}{% assign _names = a.subtitle | default: "" | split: "," %}{% assign _s = _s | plus: _names.size %}{% endif %}{% endfor %}

@@ -75,6 +75,7 @@
 // with three years the cards sit exactly under the three tiles, more years
 // split the same width evenly
 .award-stats,
+.year-rail,
 .year-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -121,8 +122,91 @@
 
 // awards by year: one card per year (newest first) in the summary-tile style;
 // the current year is a dashed "new start" card
+// timeline rail above the cards: a line through one node per year, newest
+// first; the current year is a hollow node. Each card hangs off its node.
+.year-rail {
+  margin: 4px auto 0;
+}
+
+.year-rail .node {
+  position: relative;
+  padding-bottom: 22px;
+  font-family: var(--heading);
+  font-weight: var(--semi-bold);
+  text-align: center;
+  color: var(--text);
+}
+
+.year-rail .node::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  height: 2px;
+  background: var(--light-gray);
+}
+
+.year-rail .node:first-child::before { left: 50%; }
+.year-rail .node:last-child::before { right: 50%; }
+
+.year-rail .node::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 3px var(--background);
+}
+
+.year-rail .node.now {
+  color: var(--gray);
+}
+
+.year-rail .node.now::after {
+  background: var(--background);
+  border: solid 2px var(--primary);
+  width: 8px;
+  height: 8px;
+}
+
 .year-cards {
   margin: 0 auto 28px;
+}
+
+.year-card {
+  position: relative;
+}
+
+// connector from the node down into the card
+.year-card::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 2px;
+  height: 12px;
+  background: var(--light-gray);
+}
+
+// the year lives on the rail on wide screens, inside the card when the cards wrap
+.year-card .year {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .year-rail,
+  .year-card::before {
+    display: none;
+  }
+
+  .year-card .year {
+    display: block;
+  }
 }
 
 .year-card {

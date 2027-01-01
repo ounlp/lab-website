@@ -367,6 +367,22 @@
   transform: translateY(-2px);
   box-shadow: -12px -12px 28px var(--su-hi), 16px 16px 34px var(--su-lo);
 }
+/* timeline rail: soft line, ink nodes, orange hollow node for the current year */
+:root[data-dark] .year-rail .node::before,
+:root[data-dark] .year-card::before {
+  background: var(--su-lo);
+}
+:root[data-dark] .year-rail .node::after {
+  background: var(--su-ink);
+  box-shadow: 0 0 0 3px var(--su-bg);
+}
+:root[data-dark] .year-rail .node.now::after {
+  background: var(--su-bg);
+  border-color: var(--su-accent);
+}
+:root[data-dark] .year-rail .node.now {
+  color: var(--su-accent-ink);
+}
 /* current year: cut into the surface (page colour, inset shadow) */
 :root[data-dark] .year-card.now,
 :root[data-dark] .year-card.now:hover {
