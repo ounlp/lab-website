@@ -71,12 +71,16 @@
 }
 
 // summary numbers at the top of the Awards page
-.award-stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+// summary tiles and year cards share one centered grid so the rows line up;
+// with three years the cards sit exactly under the three tiles, more years
+// split the same width evenly
+.award-stats,
+.year-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
-  margin: 20px 0 12px;
+  max-width: 640px;
+  margin: 20px auto 12px;
 }
 
 .award-stats a {
@@ -118,18 +122,13 @@
 // awards by year: one card per year (newest first) in the summary-tile style;
 // the current year is a dashed "new start" card
 .year-cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin: 0 0 28px;
+  margin: 0 auto 28px;
 }
 
 .year-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 150px;
   padding: 12px 16px 14px;
   background: var(--background);
   border: solid 1px var(--light-gray);
@@ -156,6 +155,7 @@
 
 .year-card .fresh {
   display: block;
+  margin-top: 6px;
   font-family: var(--body);
   font-size: 0.7em;
   font-weight: var(--regular);

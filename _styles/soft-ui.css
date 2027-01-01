@@ -367,9 +367,11 @@
   transform: translateY(-2px);
   box-shadow: -12px -12px 28px var(--su-hi), 16px 16px 34px var(--su-lo);
 }
+/* current year: cut into the surface (page colour, inset shadow) */
 :root[data-dark] .year-card.now,
 :root[data-dark] .year-card.now:hover {
   transform: none;
+  background: var(--su-bg);
   box-shadow: var(--su-well);
 }
 :root[data-dark] .year-card .year {
