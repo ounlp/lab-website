@@ -34,8 +34,11 @@
   background: var(--light-gray);
 }
 
-// optional publication count beside a tag (tags.html with count=true)
-.tag .n {
+// optional publication count beside a tag (tags.html with count=true).
+// Rendered as a pseudo-element so the search script, which reads the chip's
+// text, still sees only the tag name.
+.tag[data-count]::after {
+  content: attr(data-count);
   display: inline-block;
   margin-left: 6px;
   padding: 0 6px;

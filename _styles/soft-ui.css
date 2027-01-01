@@ -301,7 +301,10 @@
   font-weight: 600;
   box-shadow: -2px -2px 5px var(--su-hi), 3px 3px 8px var(--su-lo);
 }
-:root[data-dark] .tag[data-active] .n {
+:root[data-dark] .tag[data-count]::after {
+  background: var(--su-tint);
+}
+:root[data-dark] .tag[data-active][data-count]::after {
   background: rgba(255, 255, 255, 0.28);
 }
 
