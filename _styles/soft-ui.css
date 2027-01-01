@@ -291,6 +291,19 @@
   color: var(--su-ink);
   box-shadow: var(--su-well-sm);
 }
+/* selected chip: filled accent, raised, so the active filter is unmistakable */
+:root[data-dark] .tag[data-active],
+:root[data-dark] .tag[data-active]:hover,
+:root[data-dark] .tag[data-theme][data-active],
+:root[data-dark] .tag[data-theme][data-active]:hover {
+  background: var(--su-accent);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: -2px -2px 5px var(--su-hi), 3px 3px 8px var(--su-lo);
+}
+:root[data-dark] .tag[data-active] .n {
+  background: rgba(255, 255, 255, 0.28);
+}
 
 /* ---- type: big light numerals, quiet labels, orange for small marks ---- */
 :root[data-dark] .award-stats .num {
