@@ -25,32 +25,26 @@ industry support that makes it possible.
   <a href="#compute--industry-support"><span class="num">{{ _support.size }}</span><span class="lbl">compute &amp; industry supports</span></a>
 </div>
 
-{% comment %} by-year breakdown, from the first award year through the current year (a new year starts at zero) {% endcomment %}
+{% comment %} by-year cards, newest first, from the first award year through the current year (a new year starts at zero) {% endcomment %}
 {% assign _this_year = site.time | date: "%Y" | plus: 0 %}
 {% assign _oldest = site.data.awards | sort: "date" | first %}
 {% assign _first_year = _oldest.date | date: "%Y" | plus: 0 %}
-<table class="award-years">
-  <thead>
-    <tr>
-      <th></th>
-      {% for y in (_first_year.._this_year) %}<th{% if y == _this_year %} class="now"{% endif %}>{{ y }}{% if y == _this_year %}<span class="tag">new start</span>{% endif %}</th>{% endfor %}
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>Student awards</th>
-      {% for y in (_first_year.._this_year) %}{% assign _n = 0 %}{% for a in _student %}{% assign _ay = a.date | date: "%Y" | plus: 0 %}{% if _ay == y %}{% assign _names = a.subtitle | default: "" | split: "," %}{% assign _n = _n | plus: _names.size %}{% endif %}{% endfor %}<td>{{ _n }}</td>{% endfor %}
-    </tr>
-    <tr>
-      <th>Research grants</th>
-      {% for y in (_first_year.._this_year) %}{% assign _n = 0 %}{% for a in _grant %}{% assign _ay = a.date | date: "%Y" | plus: 0 %}{% if _ay == y %}{% assign _n = _n | plus: 1 %}{% endif %}{% endfor %}<td>{{ _n }}</td>{% endfor %}
-    </tr>
-    <tr>
-      <th>Compute &amp; industry support</th>
-      {% for y in (_first_year.._this_year) %}{% assign _n = 0 %}{% for a in _support %}{% assign _ay = a.date | date: "%Y" | plus: 0 %}{% if _ay == y %}{% assign _n = _n | plus: 1 %}{% endif %}{% endfor %}<td>{{ _n }}</td>{% endfor %}
-    </tr>
-  </tbody>
-</table>
+<div class="year-cards">
+  {% for y in (_first_year.._this_year) reversed %}
+    {% assign _s = 0 %}{% for a in _student %}{% assign _ay = a.date | date: "%Y" | plus: 0 %}{% if _ay == y %}{% assign _names = a.subtitle | default: "" | split: "," %}{% assign _s = _s | plus: _names.size %}{% endif %}{% endfor %}
+    {% assign _g = 0 %}{% for a in _grant %}{% assign _ay = a.date | date: "%Y" | plus: 0 %}{% if _ay == y %}{% assign _g = _g | plus: 1 %}{% endif %}{% endfor %}
+    {% assign _c = 0 %}{% for a in _support %}{% assign _ay = a.date | date: "%Y" | plus: 0 %}{% if _ay == y %}{% assign _c = _c | plus: 1 %}{% endif %}{% endfor %}
+    {% assign _t = _s | plus: _g | plus: _c %}
+    <div class="year-card{% if y == _this_year %} now{% endif %}">
+      <span class="year">{{ y }}{% if y == _this_year %}<span class="tag">new start</span>{% endif %}</span>
+      <span class="total">{{ _t }}</span>
+      <span class="bar{% if _t == 0 %} empty{% endif %}">{% if _s > 0 %}<i class="s" style="flex-grow:{{ _s }}"></i>{% endif %}{% if _g > 0 %}<i class="g" style="flex-grow:{{ _g }}"></i>{% endif %}{% if _c > 0 %}<i class="c" style="flex-grow:{{ _c }}"></i>{% endif %}</span>
+      <span class="row"><i class="dot s"></i>{{ _s }} student award{% if _s != 1 %}s{% endif %}</span>
+      <span class="row"><i class="dot g"></i>{{ _g }} research grant{% if _g != 1 %}s{% endif %}</span>
+      <span class="row"><i class="dot c"></i>{{ _c }} compute &amp; industry support{% if _c != 1 %}s{% endif %}</span>
+    </div>
+  {% endfor %}
+</div>
 
 {%
   include button.html

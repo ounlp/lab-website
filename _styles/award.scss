@@ -106,55 +106,110 @@
   color: var(--dark-gray);
 }
 
-// awards by year: compact table, current year highlighted as a fresh start
-.award-years {
-  width: auto;
-  margin: 0 auto 24px;
-  font-size: 0.95em;
-  border-collapse: collapse;
+// awards by year: one card per year (newest first) in the summary-tile style;
+// the current year is a dashed "new start" card
+.year-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 24px;
 }
 
-.award-years th,
-.award-years td {
-  padding: 8px 18px;
-  text-align: center;
-  border: none;
-  border-bottom: solid 1px var(--light-gray);
+.year-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 190px;
+  padding: 14px 18px 16px;
+  background: var(--background);
+  border: solid 1px var(--light-gray);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
 }
 
-.award-years tbody th {
-  text-align: left;
-  font-weight: var(--regular);
-  color: var(--dark-gray);
+.year-card:hover {
+  transform: translateY(-2px);
 }
 
-.award-years thead th {
+.year-card.now {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.year-card .year {
   font-family: var(--heading);
   font-weight: var(--semi-bold);
   color: var(--text);
-  border-bottom: solid 2px var(--light-gray);
+  text-align: center;
 }
 
-.award-years td {
-  font-family: var(--heading);
-  font-weight: var(--semi-bold);
-  color: var(--primary);
-}
-
-.award-years thead th.now {
-  color: var(--primary);
-}
-
-.award-years .tag {
+.year-card .tag {
   display: block;
-  margin-top: 2px;
   font-family: var(--body);
   font-size: 0.7em;
   font-weight: var(--regular);
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: var(--gray);
+}
+
+.year-card .total {
+  margin-top: 4px;
+  font-family: var(--heading);
+  font-size: 1.8em;
+  font-weight: var(--semi-bold);
+  line-height: 1.1;
+  color: var(--primary);
+}
+
+.year-card.now .total {
+  color: var(--gray);
+}
+
+.year-card .bar {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  height: 8px;
+  margin: 10px 0 10px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.year-card .bar.empty {
+  border: dashed 1px var(--light-gray);
+  background: var(--background-alt);
+}
+
+.year-card .bar i {
+  display: block;
+  flex-basis: 0;
+  min-width: 4px;
+}
+
+.year-card .row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  font-size: 0.8em;
+  line-height: 1.6;
   color: var(--dark-gray);
 }
+
+.year-card .dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+// one color per award kind, shared by the bar segments and the legend dots
+.year-card .s { background: var(--highlight); }
+.year-card .g { background: var(--primary); }
+.year-card .c { background: var(--gray); }
 
 // sponsor logo wall (grants and support): one linked logo per funder
 .funder-grid {
