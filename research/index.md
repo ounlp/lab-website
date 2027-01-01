@@ -18,7 +18,7 @@ At OUNLP, we study how language models work with people and with the physical wo
 
 Explore our publications by research theme:
 
-{% include tags.html tags="Dialogue and Discourse, AI for Education, LLM Agents, AI for Science, Structured Prediction, Trustworthy AI" %}
+{% include tags.html tags="Dialogue and Discourse, AI for Education, LLM Agents, AI for Science, Structured Prediction, Trustworthy AI" count=true %}
 
 {% include section.html %}
 

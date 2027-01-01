@@ -34,6 +34,18 @@
   background: var(--light-gray);
 }
 
+// optional publication count beside a tag (tags.html with count=true)
+.tag .n {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 0.9em;
+  font-weight: var(--regular);
+  opacity: 0.9;
+}
+
 // research-cluster keywords: rendered as filled, primary-colored chips so the
 // lab's research themes stand out and are easy to filter by
 .tag[data-theme] {
