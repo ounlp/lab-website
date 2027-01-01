@@ -1,0 +1,107 @@
+# Project cards shown on /research (via _includes/research-projects.html).
+# One card per project: a plain-language title, 2–3 sentences, where it stands.
+#
+# direction: interaction | capability | intelligence   (drives tag colour + filter)
+# ongoing:   true to add the "Ongoing" tag and count toward the Ongoing filter
+# featured:  true renders the wide card at the top (first featured entry wins)
+# status:    short line, e.g. "Nature Machine Intelligence, 2026" or "Ongoing · arXiv 2026"
+# authors:   markdown; **bold** lab members
+# links:     list of {text, link}
+# image:     figure from images/papers (cropped to 16:10 on the card)
+#
+# DRAFT CONTENT: blurbs and plain-language titles below are placeholders to be
+# checked by the lab before this page is considered final.
+
+- title: A language model that reads atomic structures
+  direction: capability
+  featured: true
+  image: images/papers/matterchat.jpg
+  blurb: >-
+    MatterChat couples a materials-structure encoder with a language model, so a
+    chemist can ask about a crystal in plain English and get property predictions,
+    explanations, and follow-up reasoning in one conversation.
+  status: Nature Machine Intelligence, 2026
+  authors: Yingheng Tang, Wenbin Xu, **Jie Cao**, Weilu Gao, Steve Farrell, Benjamin Erichson, Michael W. Mahoney, Andy Nonaka, Zhi Yao
+  links:
+    - text: Paper
+      link: https://doi.org/10.1038/s42256-026-01214-y
+
+- title: Can an LLM calibrate a hydrologic model like an expert?
+  direction: capability
+  ongoing: true
+  image: images/papers/hydroagent2026.jpg
+  blurb: >-
+    HydroAgent trains a frontier LLM against a hydrologic simulator with
+    reinforcement learning, closing most of the gap to human experts on model
+    calibration.
+  status: Ongoing · new direction · arXiv 2026
+  authors: Zhi Li, Songkun Yan, **Jie Cao**, Mofan Zhang, Anjiang Wei, Jinwoong Yoo, Yang Hong
+  links:
+    - text: Preprint
+      link: https://arxiv.org/abs/2605.17792
+
+- title: Rewriting ambiguous turns to recover dialogue structure
+  direction: interaction
+  image: images/papers/clarify-sigdial2026.jpg
+  blurb: >-
+    Instead of training a clarification model, we let an LLM rewrite unclear
+    input before discourse parsing, which improves parsing of multi-party
+    dialogue.
+  status: SIGDIAL 2026
+  authors: "**Yiming Liu**, **Ziyue Zhang**, Zhichao Xu, Xin Yu, Yingheng Tang, Tianyu Jiang, **Jie Cao**"
+  links:
+    - text: Paper
+      link: https://arxiv.org/abs/2607.01964
+    - text: Data & code
+      link: https://github.com/ounlp/Clarification-for-DDP
+
+- title: Recognizing teaching moves in math tutoring
+  direction: intelligence
+  image: images/papers/talkmove-coling-2024.jpg
+  blurb: >-
+    Classroom teaching practices help models identify talk moves in tutoring
+    dialogue, a step toward feedback that teachers can act on.
+  status: COLING 2025 · EDM 2025
+  authors: "**Jie Cao**, Abhijit Suresh, Jennifer Jacobs, Charis Clevenger, Amanda Howard, Chelsea Brown, Brent Milne, Tom Fischaber, Tamara Sumner, James H. Martin"
+  links:
+    - text: COLING paper
+      link: https://aclanthology.org/2025.coling-main.513/
+    - text: EDM paper
+      link: https://doi.org/g977zp
+
+- title: When LLM agents collude
+  direction: interaction
+  image: images/papers/cai2026icccn.jpg
+  blurb: >-
+    Multi-agent LLM attackers coordinate to defeat cooperative spectrum sensing,
+    showing how agent coordination becomes a security risk.
+  status: IEEE ICCCN 2026
+  authors: Yu Cai, Ziang He, Yanyan Luo, **Ziyue Zhang**, **Jie Cao**, Yuchen Liu, Zhengping Luo, Shangqing Zhao
+  links:
+    - text: Paper
+      link: https://mlciv.com/papers/cai2026icccn.pdf
+
+- title: Local agents that quantify methane emissions
+  direction: capability
+  ongoing: true
+  image: images/papers/methane-agents2026.jpg
+  blurb: >-
+    A tool-grounded multi-agent framework that runs on local hardware and
+    automates the methane emission-quantification workflow end to end.
+  status: Ongoing · arXiv 2026
+  authors: Yang Yan, Zifan Zhou, Xuan Wang, Erum Hassan, Bilguunzaya Mijiddorj, **Jie Cao**, Bin Li, Binbin Weng
+  links:
+    - text: Preprint
+      link: https://arxiv.org/abs/2608.18473
+
+- title: What LLMs can and cannot do in mental health care
+  direction: intelligence
+  image: images/papers/babaei2026jmir.jpg
+  blurb: >-
+    A scoping review of clinical promise and risk, mapping where language models
+    help counselors and where they should not be trusted yet.
+  status: JMIR Mental Health, 2026
+  authors: Reza Babaei, Samuel Cheng, Dan Li, **Jie Cao**, Shangqing Zhao
+  links:
+    - text: Paper
+      link: https://doi.org/10.2196/101785
