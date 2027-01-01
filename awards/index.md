@@ -39,12 +39,11 @@ industry support that makes it possible.
       <span class="year">{{ y }}{% if y == _this_year %}<span class="tag">new start</span>{% endif %}</span>
       <span class="total">{{ _t }}</span>
       <span class="bar{% if _t == 0 %} empty{% endif %}">{% if _s > 0 %}<i class="s" style="flex-grow:{{ _s }}"></i>{% endif %}{% if _g > 0 %}<i class="g" style="flex-grow:{{ _g }}"></i>{% endif %}{% if _c > 0 %}<i class="c" style="flex-grow:{{ _c }}"></i>{% endif %}</span>
-      <span class="row"><i class="dot s"></i>{{ _s }} student award{% if _s != 1 %}s{% endif %}</span>
-      <span class="row"><i class="dot g"></i>{{ _g }} research grant{% if _g != 1 %}s{% endif %}</span>
-      <span class="row"><i class="dot c"></i>{{ _c }} compute &amp; industry support{% if _c != 1 %}s{% endif %}</span>
+      <span class="counts"><span title="student awards"><i class="dot s"></i>{{ _s }}</span><span title="research grants"><i class="dot g"></i>{{ _g }}</span><span title="compute &amp; industry support"><i class="dot c"></i>{{ _c }}</span></span>
     </div>
   {% endfor %}
 </div>
+<p class="year-legend"><span><i class="dot s"></i>student awards</span><span><i class="dot g"></i>research grants</span><span><i class="dot c"></i>compute &amp; industry support</span></p>
 
 {%
   include button.html
